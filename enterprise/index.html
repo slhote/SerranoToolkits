@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/enterprise.css">
+<style>
+    /* Command center: a dark opening led by a working dashboard. */
+    .command.start { --menu-bg: var(--ink); }
+    .command.start header { color: white; background: var(--ink); border-color: #ffffff1f; --focus: white; }
+    .command.start header nav a[aria-current] { color: white; background: #ffffff1c; }
+    body.command.start header .btn { background: var(--accent); color: #07231b; }
+
+    .command .launch { padding-block: clamp(56px, 6.5vw, 108px) 0; color: white; background-color: var(--ink); position: relative; isolation: isolate; }
+    .command .launch:before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 60% 70% at 78% 20%, #17795a, transparent 70%); }
+    .command .launch:after { content: ''; position: absolute; inset: auto 0 0; height: 150px; z-index: -1; background: white; }
+    .command .launch-copy { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6%; align-items: end; margin-bottom: clamp(38px, 4.5vw, 70px); }
+    .command .launch h1 { font-size: clamp(46px, 6vw, 102px); line-height: .98; letter-spacing: -.05em; }
+    .command .launch h1 span { color: #7fe5bd; }
+    .command .launch p { margin: 0 0 26px; font-size: 19px; }
+    .command .launch .actions { margin: 0; }
+
+    .command .teams { padding-block: clamp(64px, 7vw, 110px) 0; }
+    .command .teams > h2 { font-size: clamp(32px, 3.2vw, 52px); }
+    .command .team-tabs { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 34px; border-bottom: 1px solid var(--line); }
+    .command .team-tabs button { position: relative; min-height: 60px; padding: 10px 20px; font-size: 18px; font-weight: 650; color: #51657a; text-align: left; border-radius: 10px 10px 0 0; }
+    .command .team-tabs button:hover { opacity: 1; color: var(--ink); background: #f5f8fa; }
+    .command .team-tabs button[aria-pressed=true] { color: var(--a); background: var(--b); }
+    .command .team-tabs button[aria-pressed=true]:after { content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--accent); }
+    .command .team { display: grid; grid-template-columns: 1fr 1.15fr; gap: 7%; align-items: center; min-height: 340px; padding: clamp(28px, 3.6vw, 56px); background: var(--b); border-radius: 0 0 var(--r) var(--r); }
+    .command .team h3 { font-size: clamp(27px, 2.5vw, 40px); line-height: 1.12; }
+    .command .team p { font-size: 17px; }
+    .command .team ul { margin: 0; padding: 0; list-style: none; background: white; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .command .team li { border-top: 1px solid var(--line); }
+    .command .team li:first-child { border: 0; }
+    .command .team li button { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 66px; padding: 10px 22px; text-align: left; font-weight: 650; }
+    .command .team li button:hover { opacity: 1; background: #f7fafc; }
+
+    .command .flow { padding-block: clamp(70px, 8vw, 130px); }
+    .command .flow > h2 { max-width: 18ch; font-size: clamp(36px, 4.2vw, 68px); }
+    .command .library h2 { font-size: clamp(30px, 3vw, 48px); }
+    .command .flow ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 60px 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .command .flow li { counter-increment: step; position: relative; padding: 42px 30px 0 0; border-top: 2px solid var(--line); }
+    .command .flow li:before { content: ''; position: absolute; top: -11px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: white; border: 5px solid var(--accent); }
+    .command .flow li:last-child:before { background: var(--accent); }
+    .command .flow h3 { font-size: 25px; }
+    .command .flow li p { margin: 12px 0; font-size: 16px; }
+
+    .command .field { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; padding: 0; color: white; background: var(--ink); }
+    .command .field figure { position: relative; margin: 0; min-height: clamp(460px, 45vw, 760px); }
+    .command .field img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+    .command .field .note { position: absolute; right: -40px; bottom: 44px; width: min(360px, 76%); padding: 20px 22px; color: var(--ink); background: white; border-radius: 14px; box-shadow: 0 20px 50px #04122555; }
+    .command .field .note h3 { font-size: 16px; letter-spacing: 0; margin-bottom: 6px; }
+    .command .field > div { align-self: center; padding: 70px max(6vw, (100vw - 1350px) / 2) 70px clamp(70px, 7vw, 120px); }
+    .command .field h2 { font-size: clamp(34px, 3.7vw, 60px); }
+    .command .field .tag { color: #7fe5bd; }
+
+    .command .library { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; padding-block: clamp(48px, 5vw, 80px); }
+
+    .command .founder { display: grid; grid-template-columns: 260px 1fr auto; gap: 5%; align-items: center; padding-block: 0; background: var(--b); }
+    .command .founder .portrait { align-self: end; background: none; aspect-ratio: 1 / 1.05; }
+    .command .founder .portrait img { mix-blend-mode: multiply; }
+    .command .founder h2 { font-size: clamp(28px, 2.7vw, 44px); }
+
+    @media (max-width: 1080px) { .command .flow ol { grid-template-columns: 1fr 1fr; gap: 50px 0; } }
+    @media (max-width: 760px) {
+        .command .launch-copy, .command .field, .command .founder { grid-template-columns: 1fr; gap: 24px; }
+        .command .launch p { font-size: 17px; }
+        .command .launch:after { height: 80px; }
+        .command .team-tabs { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; padding-bottom: 14px; border: 0; }
+        .command .team-tabs button { min-height: 52px; padding: 8px 14px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; }
+        .command .team-tabs button[aria-pressed=true] { border-color: var(--accent); }
+        .command .team-tabs button[aria-pressed=true]:after { display: none; }
+        .command .team { grid-template-columns: 1fr; gap: 24px; padding: 26px 20px; border-radius: var(--r); }
+        .command .team li button { padding: 10px 16px; }
+        .command .flow ol { display: block; margin: 36px 0 0 10px; border-left: 2px solid var(--line); }
+        .command .flow li { padding: 0 0 34px 28px; border: 0; }
+        .command .flow li:before { left: -11px; top: 3px; }
+        .command .field { gap: 0; }
+        .command .field figure { min-height: 400px; }
+        .command .field .note { right: 6vw; bottom: 22px; width: 84%; }
+        .command .field > div { padding: 44px 6vw 52px; }
+        .command .founder { padding-top: 44px; }
+        .command .founder .portrait { order: 3; width: 210px; justify-self: center; }
+    }
+</style>
+</head>
+<body><div class="client-bar"><a href="../index.html">← All concepts</a><div><a data-concept href="../enterprise/index.html" aria-current="true">Enterprise</a><a data-concept href="../marigold/index.html">Marigold</a><a data-concept href="../tide/index.html">Tide</a></div><span>Design demo with sample content</span></div><style>.client-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;background:#fff;color:#18222c;border-bottom:1px solid #d9dde1;font:600 14px/1.3 system-ui,sans-serif}.client-bar>div{display:flex;gap:4px}.client-bar a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:inherit;text-decoration:none}.client-bar a:hover{text-decoration:underline}.client-bar a[aria-current]{box-shadow:inset 0 -3px #18222c}.client-bar>span{justify-self:end;font-weight:400;color:#52606d}.client-bar>a{justify-self:start}@media(max-width:760px){.client-bar{grid-template-columns:auto 1fr;padding:0 6px}.client-bar>div{justify-self:end}.client-bar>span{display:none}.client-bar a{padding:0 8px;font-size:13px}}</style><script>document.querySelector('.client-bar').addEventListener('click',function(e){var a=e.target.closest('[data-concept]');if(a)a.hash=location.hash})</script>
+<header></header>
+<main></main>
+<footer></footer>
+<script src="../assets/data.js"></script>
+<script src="../assets/demo.js"></script>
+<script src="../assets/enterprise.js"></script>
+<script>
+    const { $, $$, photo, button, link, mountTabs } = SerranoDemo
+
+    const steps = [
+        ['Screen', 'Check eligibility at intake and note who needs a care plan.'],
+        ['Plan', 'Bring custody, clinical and community teams into one plan before release.'],
+        ['Hand off', 'Confirm that the receiving provider has the referral and a working contact.'],
+        ['Bill', 'Match each service to a claim and catch missing records early.']
+    ]
+    // [team, headline, text, toolkit ids]
+    const teams = [
+        ['Sheriffs', 'Get your facility ready for pre-release care.', 'Work through the readiness steps, then forecast what the program could reimburse.', [0, 1, 10]],
+        ['Probation', 'Know who picks up the plan after release.', 'See how probation works with health plans and behavioral health, and agree on each role.', [6, 5, 11]],
+        ['Behavioral health', 'Be ready when the referral arrives.', 'Agree on responsibilities before release and plan the move into community care.', [7, 5, 4]],
+        ['Health plans', 'Connect members to care before they go home.', 'Set terms with county partners and keep up with changes to Medi-Cal.', [4, 12, 13]]
+    ]
+
+    const home = {
+        html: () => `<section class="launch grid-lines on-dark"><div class="launch-copy"><h1>Reentry reporting, <span>in one place.</span></h1><div><p>Bring care plans, handoffs and Medi-Cal billing together with AI tools built for county teams.</p><div class="actions">${button('technology', 'Explore reporting')}${link('toolkits', 'Browse toolkits', 'more')}</div></div></div>${Enterprise.dashboard()}</section>
+            <section class="teams"><h2>Start with your team</h2><div class="team-tabs">${teams.map(([name]) => `<button type="button">${name}</button>`).join('')}</div><div class="team" aria-live="polite"></div></section>
+            <section class="flow"><h2>From intake to claim, without losing track</h2><ol>${steps.map(([title, text]) => `<li><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol></section>
+            <section class="field on-dark"><figure>${photo('ops', 'Two colleagues reviewing work on a laptop')}<div class="note"><h3>Recent referrals</h3>${Enterprise.queue(3)}</div></figure><div><div class="tag">Field guide</div><h2>Who takes the next call after release?</h2><p>A referral sent is not a visit completed. See how to test the handoff between your facility and a community provider.</p>${button('feature', 'Read the guide')}</div></section>
+            <section class="library"><h2>Browse all ${SerranoData.toolkits.length} toolkits</h2>${button('toolkits', 'Open the index')}</section>
+            <section class="founder"><div class="portrait">${photo('scott', 'Scott Coffin')}</div><div><h2>Led by a former health plan CEO</h2><p>Scott Coffin ran Alameda Alliance for Health for more than eight years before founding Serrano Advisors.</p></div>${button('about', 'Meet Scott')}</section>`,
+        mount() {
+            Enterprise.mountDashboard()
+            mountTabs($$('.team-tabs button'), i => {
+                const [, title, text, kits] = teams[i]
+                $('.team').innerHTML = `<div><h3>${title}</h3><p>${text}</p>${link('toolkits', 'See all toolkits', 'more')}</div><ul>${kits.map(id => SerranoData.toolkits[id]).map(kit => `<li><button type="button" data-kit="${kit.id}">${kit.title}<span class="pill" data-topic="${kit.topic}">${kit.topic}</span></button></li>`).join('')}</ul>`
+            })
+        }
+    }
+
+    SerranoDemo.start({ name: 'Enterprise', className: 'ent command', homeClass: 'start', interior: 'tech', home, technology: Enterprise.technology, headerAction: { page: 'technology', label: 'See SerranoAI' }, toolkits: 'table', mobileWaivers: 'pan' })
+</script>
+</body>
+</html>

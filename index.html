@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serrano Toolkits: website concepts</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 18px/1.55 "Segoe UI", system-ui, sans-serif; color: #18222c; background: #f4f5f6; }
+    header, main, footer { max-width: 1320px; margin: auto; padding-inline: 5vw; }
+    header { padding-block: clamp(48px, 7vw, 100px) clamp(40px, 5vw, 70px); }
+    h1, h2 { margin: 0; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+    h1 { max-width: 15ch; font-size: clamp(40px, 5.6vw, 80px); }
+    h2 { font-size: clamp(36px, 4vw, 58px); }
+    p { max-width: 56ch; margin: 20px 0 0; }
+    article { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6%; align-items: center; margin-bottom: clamp(64px, 8vw, 120px); }
+    article:nth-child(even) { grid-template-columns: 1fr 1.5fr; }
+    article:nth-child(even) .shots { order: 2; }
+    .shots { position: relative; display: block; padding: 0 0 34px; }
+    .shots img { display: block; }
+    .desktop { width: 100%; aspect-ratio: 1440 / 850; object-fit: cover; object-position: top; border-radius: 14px; box-shadow: 0 22px 60px #18222c2b; }
+    .phone { position: absolute; right: 26px; bottom: 0; width: 19%; aspect-ratio: 375 / 740; object-fit: cover; object-position: top; border: 5px solid #18222c; border-radius: 20px; box-shadow: 0 14px 34px #18222c40; transition: transform .3s; }
+    article:nth-child(even) .phone { right: auto; left: 26px; }
+    .shots:hover .phone { transform: translateY(-8px); }
+    ul { margin: 22px 0 28px; padding: 0; list-style: none; font-size: 16px; }
+    li { padding: 11px 0; border-top: 1px solid #18222c26; }
+    .open { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 8px; font-weight: 650; color: white; background: #18222c; text-decoration: none; }
+    .open:hover { background: #34424f; }
+    a:focus-visible { outline: 3px solid #1769d2; outline-offset: 4px; }
+    footer { padding-block: 10px 80px; }
+    footer div { padding: clamp(28px, 4vw, 56px); border-radius: 14px; background: white; }
+    footer h2 { font-size: clamp(28px, 2.8vw, 40px); }
+    footer small { display: block; margin-top: 26px; font-size: 15px; color: #52606d; }
+    @media (max-width: 800px) {
+        article, article:nth-child(even) { grid-template-columns: 1fr; gap: 22px; }
+        article:nth-child(even) .shots { order: 0; }
+        .phone { right: 14px; width: 22%; border-width: 3px; border-radius: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>Three directions for your new website</h1>
+    <p>Each concept is a clickable demo for Serrano Toolkits with its own look and its own way of finding things. Open all three and see which feels most like you.</p>
+</header>
+<main>
+<article><a class="shots" href="enterprise/index.html" tabindex="-1" aria-hidden="true"><img class="desktop" src="media/previews/enterprise.jpg" alt=""><img class="phone" src="media/previews/enterprise-phone.jpg" alt=""></a><div><h2>Enterprise</h2><p>Precise and product led. A working dashboard shows what SerranoAI could do for a county team.</p><ul><li>A dashboard you can click through on the home page</li><li>Toolkits in a sortable index with a preview</li><li>On a phone, waivers stay on a map you can swipe</li></ul><a class="open" href="enterprise/index.html">Open Enterprise</a></div></article>
+<article><a class="shots" href="marigold/index.html" tabindex="-1" aria-hidden="true"><img class="desktop" src="media/previews/marigold.jpg" alt=""><img class="phone" src="media/previews/marigold-phone.jpg" alt=""></a><div><h2>Marigold</h2><p>Warm and personal. One path leads from the facility to the first visit, told through people.</p><ul><li>A Contact button at the top of every page</li><li>Toolkits grouped by the task at hand</li><li>On a phone, waivers are sorted by region</li></ul><a class="open" href="marigold/index.html">Open Marigold</a></div></article>
+<article><a class="shots" href="tide/index.html" tabindex="-1" aria-hidden="true"><img class="desktop" src="media/previews/tide.jpg" alt=""><img class="phone" src="media/previews/tide-phone.jpg" alt=""></a><div><h2>Tide</h2><p>Calm and cinematic. California landscapes lead, with short headlines and deep coastal color.</p><ul><li>Large photos that change as you watch</li><li>Toolkits as a searchable library of cards</li><li>On a phone, waivers become a simple list</li></ul><a class="open" href="tide/index.html">Open Tide</a></div></article>
+</main>
+<footer>
+    <div>
+        <h2>What to look for</h2>
+        <p>Tell us what you like, what you don’t, and what you would move from one concept to another. You can mix ideas, such as the colors of one with the toolkit page of another.</p>
+        <small>These are design demos. Articles, webinar topics and dashboard figures are samples. Call scheduling and webinar sign-up come after you choose a direction.</small>
+    </div>
+</footer>
+</body>
+</html>
